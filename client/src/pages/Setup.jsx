@@ -1,7 +1,7 @@
 import Icon from "../components/Icon";
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { api, getToken } from "../lib/api";
+import { api, getToken, DEMO_MODE } from "../lib/api";
 
 const TYPES = ["Cafe", "Clinic", "Boutique", "Gym", "Salon", "Academy", "Shop", "Other"];
 const TONES = ["Professional", "Friendly", "Fun"];
@@ -52,6 +52,18 @@ export default function Setup() {
  const finish = async () => {
  setBusy(true); setError("");
  try {
+ if (DEMO_MODE) {
+ await api("/api/profile", { method: "POST", body: {
+ business_name: f.business_name.trim(),
+ business_type: f.business_type === "Other" ? f.custom_type.trim() : f.business_type,
+ target_customers: f.target_customers, city_area: f.city_area,
+ tone: f.tone.join(", "), color_primary: f.color_primary, color_accent: f.color_accent,
+ platforms: f.platforms, instagram_url: f.instagram_url.trim(), facebook_url: f.facebook_url.trim(),
+ posts_per_week: f.posts_per_week, language: f.language,
+ services: f.services.filter((s) => s.name.trim()),
+ }});
+ navigate("/dashboard"); return;
+ }
  const fd = new FormData();
  fd.append("business_name", f.business_name.trim());
  fd.append("business_type", f.business_type === "Other" ? f.custom_type.trim() : f.business_type);

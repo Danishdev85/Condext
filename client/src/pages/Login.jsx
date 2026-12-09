@@ -1,7 +1,7 @@
 import Icon from "../components/Icon";
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { api, setToken } from "../lib/api";
+import { api, setToken, DEMO_MODE } from "../lib/api";
 
 export default function Login() {
  const [mode, setMode] = useState("login"); // "login" | "signup"
@@ -28,6 +28,7 @@ export default function Login() {
 
  const continueWithInstagram = async () => {
  setIgMsg("");
+ if (DEMO_MODE) { setIgMsg("Demo version: Instagram login is not connected. Tap Enter Demo below."); return; }
  try {
  const r = await fetch("/api/auth/instagram/status").then((x) => x.json());
  if (r.configured) { window.location.href = "/api/auth/instagram"; return; }
@@ -127,6 +128,12 @@ export default function Login() {
  <span className="text-xs font-bold text-cocoa/40">OR USE YOUR EMAIL</span>
  <div className="flex-1 h-px bg-carrot-100" />
  </div>
+ </div>
+ )}
+ {DEMO_MODE && !verifyEmail && (
+ <div className="mb-6 text-center">
+ <button type="button" className="btn-primary w-full !py-4 text-base" onClick={async () => { const d = await api("/api/auth/login", { method: "POST", body: { username: "demo", password: "demo" } }); setToken(d.token); navigate("/dashboard"); }}>Enter Demo — no password needed</button>
+ <p className="text-xs font-semibold text-cocoa/50 mt-3">Demo version with sample data. Anything you change is saved only in this browser.</p>
  </div>
  )}
  {verifyEmail ? (

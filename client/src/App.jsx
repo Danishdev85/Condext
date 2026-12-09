@@ -1,5 +1,5 @@
-import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
-import { getToken } from "./lib/api";
+import { BrowserRouter, HashRouter, Routes, Route, Navigate } from "react-router-dom";
+import { getToken, DEMO_MODE } from "./lib/api";
 import Layout from "./components/Layout";
 import Login from "./pages/Login";
 import AuthCallback from "./pages/AuthCallback";
@@ -16,8 +16,10 @@ function Protected({ children }) {
 }
 
 export default function App() {
+ const Router = DEMO_MODE ? HashRouter : BrowserRouter;
  return (
- <BrowserRouter>
+ <Router>
+ {DEMO_MODE && <div style={{position:"sticky",top:0,zIndex:60,background:"#111827",color:"#fff",textAlign:"center",fontSize:12,fontWeight:700,padding:"6px 10px"}}>DEMO VERSION — sample data only, saved in your browser. Full version needs hosting.</div>}
  <Routes>
  <Route path="/login" element={<Login />} />
  <Route path="/auth/callback" element={<AuthCallback />} />
@@ -31,6 +33,6 @@ export default function App() {
  </Route>
  <Route path="*" element={<Navigate to={getToken() ? "/dashboard" : "/login"} replace />} />
  </Routes>
- </BrowserRouter>
+ </Router>
  );
 }

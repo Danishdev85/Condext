@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { api, getToken } from "../lib/api";
+import { api, fetchDesignBlob } from "../lib/api";
 
 const CAT_LABEL = { offer: " Offer", tip: " Tip", highlight: " Highlight", review: " Review", behind_scenes: " Behind the scenes", festival: " Festival" };
 const FMT_LABEL = { single: " Single", carousel: " Carousel", reel: " Reel", story: " Story" };
@@ -8,8 +8,7 @@ function PlanDetail({ planId, onBack }) {
  const [data, setData] = useState(null);
  useEffect(() => { api(`/api/plans/${planId}`).then(setData).catch(() => setData(null)); }, [planId]);
  const downloadDesign = async (postId) => {
- const res = await fetch(`/api/plan-posts/${postId}/design.svg`, { headers: { Authorization: `Bearer ${getToken()}` } });
- const url = URL.createObjectURL(await res.blob());
+ const url = URL.createObjectURL(await fetchDesignBlob(postId));
  const a = document.createElement("a");
  a.href = url; a.download = `condext-design-${postId}.svg`; a.click();
  URL.revokeObjectURL(url);

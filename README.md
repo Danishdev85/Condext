@@ -5,6 +5,8 @@ It interviews you about your business, reads your Instagram account's public con
 and builds weekly or monthly content plans — ideas, captions and ready post designs —
 in your own brand colors. You always approve everything; Condext never posts for you.
 
+> **Live demo (GitHub Pages):** https://danishdev85.github.io/Condext/ — static demo with sample data saved in your browser, no login needed. The full version needs backend hosting (see DEPLOY.md).
+>
 > Built as a personal portfolio project. Now converted into a deployable website: one Node service serves the API and the built client, with all configuration from environment variables. See DEPLOY.md for free hosting steps.
 
 ## What it does

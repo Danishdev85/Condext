@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { api, getToken } from "../lib/api";
+import { api, fetchDesignBlob } from "../lib/api";
 
 const CAT_LABEL = { offer: " Offer", tip: " Tip", highlight: " Highlight", review: " Review", behind_scenes: " Behind the scenes", festival: " Festival" };
 const FMT_LABEL = { single: " Single post", carousel: " Carousel", reel: " Reel", story: " Story" };
@@ -42,8 +42,7 @@ function PostCard({ post, services, onChange }) {
  setBusy("design");
  await saveDetails();
  try {
- const res = await fetch(`/api/plan-posts/${post.id}/design.svg`, { headers: { Authorization: `Bearer ${getToken()}` } });
- const blob = await res.blob();
+ const blob = await fetchDesignBlob(post.id);
  setDesignUrl(URL.createObjectURL(blob));
  setOpen(true);
  } finally { setBusy(""); }
@@ -151,7 +150,7 @@ export default function Plans() {
  setBusy(period); setNote("");
  try {
  const r = await api("/api/plans", { method: "POST", body: { period } });
- setNote(r.aiPowered ? "Plan created with Gemini AI." : "Plan created. (Gemini key not connected yet, so Condext used its built-in idea engine — add the free key and plans get even more personal.)");
+ setNote(r.aiPowered ? "Plan created with Gemini AI." : "Plan created with the built-in idea engine. In the full version, Gemini AI makes plans even more personal.");
  await loadPlans();
  openPlan(r.planId);
  } catch (e) { setNote(e.message); } finally { setBusy(""); }

@@ -1,7 +1,7 @@
 import Icon from "../components/Icon";
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { api } from "../lib/api";
+import { api, DEMO_MODE } from "../lib/api";
 
 const parse = (v) => { try { return typeof v === "string" ? JSON.parse(v) : v; } catch { return null; } };
 
@@ -113,7 +113,7 @@ export default function Dashboard() {
  try {
  const r = await api("/api/analysis/sync", { method: "POST", body: username ? { username } : {} });
  setSnap(r.snapshot);
- setSyncMsg(r.source === "official" ? "Synced just now via official Instagram login."
+ setSyncMsg(DEMO_MODE ? "Demo sample data refreshed. Real Instagram sync needs the full hosted version." : r.source === "official" ? "Synced just now via official Instagram login."
  : r.source === "manual-public" ? "Synced just now from the public profile you typed."
  : "Synced just now from the public profile.");
  load();

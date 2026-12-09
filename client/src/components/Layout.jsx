@@ -1,5 +1,5 @@
 import { NavLink, Outlet, useNavigate, useLocation } from "react-router-dom";
-import { clearToken } from "../lib/api";
+import { clearToken, DEMO_MODE } from "../lib/api";
 import Icon from "./Icon";
 
 const links = [
@@ -24,7 +24,7 @@ export default function Layout() {
  <div className="w-10 h-10 md:w-11 md:h-11 rounded-2xl hero-gradient flex items-center justify-center shadow-lg text-white"><Icon name="heart" size={22} /></div>
  <div>
  <div className="text-lg md:text-xl font-extrabold tracking-tight leading-none">Condext</div>
- <div className="text-[11px] text-orange-200/80 font-medium mt-1">Your AI Content Agent</div>
+ <div className="text-[11px] text-orange-200/80 font-medium mt-1">Your AI Content Agent{DEMO_MODE ? " · DEMO" : ""}</div>
  </div>
  </div>
  <nav className="hidden md:flex flex-col gap-2">
